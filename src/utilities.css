@@ -187,6 +187,6 @@
 /* ============================================== */
 
 .wcm-overlay {
-	z-index: var(--z-wcm, 999999) !important;
+	z-index: var(--layer-toast) !important;
 	background-color: #3c6344 !important;
 }

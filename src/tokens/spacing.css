@@ -1,0 +1,44 @@
+/* ============================================== */
+/* @ekonavi/theme — Spacing & Layout              */
+/* Shared sizing, radius, stacking layers         */
+/* ============================================== */
+
+:root {
+	/* Border radius scale */
+	--radius-sm: calc(var(--radius) - 4px);
+	--radius-md: calc(var(--radius) - 2px);
+	--radius-lg: var(--radius);
+	--radius-xl: calc(var(--radius) + 4px);
+	--radius-2xl: calc(var(--radius) + 8px);
+	--radius-full: 9999px;
+
+	/* Sidebar (for admin/dashboard layouts) */
+	--sidebar-width: 280px;
+	--sidebar-width-collapsed: 68px;
+
+	/* Sidebar theme (matches shadcn sidebar) */
+	--sidebar: var(--color-card);
+	--sidebar-foreground: var(--color-card-foreground);
+	--sidebar-primary: var(--color-primary);
+	--sidebar-primary-foreground: var(--color-primary-foreground);
+	--sidebar-accent: var(--color-accent);
+	--sidebar-accent-foreground: var(--color-accent-foreground);
+	--sidebar-border: var(--color-border);
+	--sidebar-ring: var(--color-ring);
+
+	/* Stacking layers — single ascending scale for all apps */
+	--layer-canvas:           0;       /* 3D canvas / background */
+	--layer-scene:            10;      /* in-scene controls, absolute positioned UI */
+	--layer-hud:              100;     /* always-visible HUD chrome: version badge, theme toggle */
+	--layer-sidebar:          150;     /* sidebar navigation */
+	--layer-sheet:            200;     /* sheet/drawer backdrops */
+	--layer-sheet-content:    201;     /* sheet/drawer content panels */
+	--layer-dropdown:         300;     /* select menus, dropdown menus */
+	--layer-modal:            400;     /* dialog/alert-dialog backdrop */
+	--layer-modal-content:    401;     /* dialog/alert-dialog content */
+	--layer-overlay:          500;     /* full-screen AR / SIMS / ATO overlays */
+	--layer-overlay-action:   501;     /* close buttons etc. inside overlays */
+	--layer-floating:         600;     /* PIP windows, params widget, global loader */
+	--layer-debug:            700;     /* dev-only debug panels */
+	--layer-toast:            2147483647;  /* always on top — browser INT_MAX */
+}

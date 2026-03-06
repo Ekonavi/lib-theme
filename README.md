@@ -34,6 +34,20 @@ pnpm add @ekonavi/theme
 /* App-specific styles below */
 ```
 
+### 2b. Add Vite alias (required)
+
+CSS `@import` cannot resolve Node.js package exports. Add aliases to `vite.config.ts`:
+
+```typescript
+// vite.config.ts
+resolve: {
+  alias: {
+    '@ekonavi/theme/extras.css': path.resolve(__dirname, 'node_modules/@ekonavi/theme/src/tokens/extras.css'),
+    '@ekonavi/theme': path.resolve(__dirname, 'node_modules/@ekonavi/theme/src/index.css'),
+  }
+}
+```
+
 ### 3. Apply a theme class
 
 Add one of these classes to your `<html>` element:

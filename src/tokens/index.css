@@ -1,0 +1,6 @@
+/* Token barrel — imports all design tokens */
+@import "./colors.css";
+@import "./forest.css";
+@import "./earthy.css";
+@import "./typography.css";
+@import "./spacing.css";
