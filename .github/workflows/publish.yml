@@ -1,0 +1,95 @@
+name: Publish to NPM
+
+on:
+  push:
+    branches:
+      - publish
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Notify Slack - Deploy Started
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+        run: |
+          GITHUB_ACTION_URL="https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          curl -X POST -H 'Content-type: application/json' \
+            --data "{\"text\":\"🚀 NPM Publish Started - @ekonavi/theme - <$GITHUB_ACTION_URL|View Action>\"}" \
+            $SLACK_WEBHOOK_URL
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 8
+
+      - name: Install dependencies
+        run: pnpm install
+
+      - name: Check if version already published
+        id: check_version
+        run: |
+          PACKAGE_VERSION=$(node -p "require('./package.json').version")
+          PACKAGE_NAME=$(node -p "require('./package.json').name")
+          echo "version=$PACKAGE_VERSION" >> $GITHUB_OUTPUT
+          echo "name=$PACKAGE_NAME" >> $GITHUB_OUTPUT
+
+          # Check if version exists in npm registry
+          if npm view $PACKAGE_NAME@$PACKAGE_VERSION version 2>/dev/null; then
+            echo "exists=true" >> $GITHUB_OUTPUT
+            echo "Version $PACKAGE_VERSION already exists in registry"
+          else
+            echo "exists=false" >> $GITHUB_OUTPUT
+            echo "Version $PACKAGE_VERSION does not exist, will publish"
+          fi
+
+      - name: Publish to NPM
+        if: steps.check_version.outputs.exists == 'false'
+        run: pnpm publish --no-git-checks
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: Skip publishing
+        if: steps.check_version.outputs.exists == 'true'
+        run: |
+          echo "Skipping publish - version ${{ steps.check_version.outputs.version }} already exists in npm registry"
+
+      - name: Notify Slack - Success
+        if: success()
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+        run: |
+          GITHUB_ACTION_URL="https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          NPM_URL="https://www.npmjs.com/package/@ekonavi/theme/v/${{ steps.check_version.outputs.version }}"
+          if [ "${{ steps.check_version.outputs.exists }}" == "true" ]; then
+            MESSAGE="⚠️ NPM Publish Skipped - @ekonavi/theme v${{ steps.check_version.outputs.version }} already exists - <$NPM_URL|View Package> | <$GITHUB_ACTION_URL|View Action>"
+          else
+            MESSAGE="✅ NPM Publish Success - @ekonavi/theme v${{ steps.check_version.outputs.version }} published - <$NPM_URL|View Package> | <$GITHUB_ACTION_URL|View Action>"
+          fi
+          curl -X POST -H 'Content-type: application/json' \
+            --data "{\"text\":\"$MESSAGE\"}" \
+            $SLACK_WEBHOOK_URL
+
+      - name: Notify Slack - Failure
+        if: failure()
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+        run: |
+          GITHUB_ACTION_URL="https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          curl -X POST -H 'Content-type: application/json' \
+            --data "{\"text\":\"❌ NPM Publish Failed - @ekonavi/theme - <$GITHUB_ACTION_URL|View Action>\"}" \
+            $SLACK_WEBHOOK_URL
