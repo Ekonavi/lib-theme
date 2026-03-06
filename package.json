@@ -1,6 +1,6 @@
 {
 	"name": "@ekonavi/theme",
-	"version": "0.1.4",
+	"version": "0.1.5",
 	"description": "Shared design tokens, themes, and Tailwind 4 integration for all Ekonavi apps",
 	"type": "module",
 	"main": "./src/index.css",
@@ -37,14 +37,14 @@
 		"release:minor": "standard-version --release-as minor",
 		"release:major": "standard-version --release-as major"
 	},
-"peerDependencies": {
-  "tailwindcss": ">=3.0.0"
-},
-"peerDependenciesMeta": {
-  "tailwindcss": {
-    "optional": true
-  }
-},
+	"peerDependencies": {
+		"tailwindcss": ">=3.0.0"
+	},
+	"peerDependenciesMeta": {
+		"tailwindcss": {
+			"optional": true
+		}
+	},
 	"devDependencies": {
 		"standard-version": "^9.5.0"
 	},
