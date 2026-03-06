@@ -1,0 +1,75 @@
+/* ============================================== */
+/* @ekonavi/theme — Earthy Theme                  */
+/* Brown/amber-dominant theme for warm contexts    */
+/* Modes: .earthy-light, .earthy-dark              */
+/* ============================================== */
+
+/* ---- EARTHY LIGHT ---- */
+.earthy-light {
+	--color-background: hsl(37, 20%, 82%);
+	--color-foreground: hsl(39, 72%, 13%);
+	--color-card: hsl(42, 56%, 93%);
+	--color-card-foreground: hsl(88 15% 11%);
+	--color-popover: hsl(0 0% 100%);
+	--color-popover-foreground: hsl(88 15% 11%);
+	--color-primary: hsl(0, 0%, 100%);
+	--color-primary-foreground: hsl(88 15% 11%);
+	--color-secondary: hsl(31, 58%, 92%);
+	--color-secondary-foreground: hsl(88 15% 11%);
+	--color-muted: hsl(0 0% 96.1%);
+	--color-muted-foreground: hsl(88 15% 11% / 0.7);
+	--color-accent: hsl(0 0% 96.1%);
+	--color-accent-foreground: hsl(88 15% 11%);
+	--color-destructive: hsl(0 84.2% 60.2%);
+	--color-destructive-foreground: hsl(0 0% 98%);
+	--color-border: hsl(88 15% 11%);
+	--color-input: hsla(0, 0%, 100%, 0.8);
+	--color-ring: hsl(0 0% 3.9%);
+	--color-chart-1: hsl(12 76% 61%);
+	--color-chart-2: hsl(173 58% 39%);
+	--color-chart-3: hsl(197 37% 24%);
+	--color-chart-4: hsl(43 74% 66%);
+	--color-chart-5: hsl(27 87% 67%);
+
+	--color-background-tone: hsl(0 0% 98%);
+	--color-translucent-object: hsla(0 0% 100% / 0.1);
+	--color-translucent-object-selected: hsla(0 0% 100% / 0.2);
+	--color-translucent-object-selected-overlayed: hsla(0 0% 100% / 0.3);
+	--color-line: hsl(0 0% 89.8%);
+	--color-offwhite: hsl(0 0% 98%);
+}
+
+/* ---- EARTHY DARK ---- */
+.earthy-dark {
+	--color-background: hsl(30, 15%, 8%);
+	--color-foreground: hsl(0 0% 98%);
+	--color-card: hsl(30, 15%, 12%);
+	--color-card-foreground: hsl(0 0% 98%);
+	--color-popover: hsl(30, 15%, 12%);
+	--color-popover-foreground: hsl(0 0% 98%);
+	--color-primary: hsl(27 87% 67%);
+	--color-primary-foreground: hsl(30, 15%, 8%);
+	--color-secondary: hsl(30, 15%, 18%);
+	--color-secondary-foreground: hsl(0 0% 98%);
+	--color-muted: hsl(30, 15%, 18%);
+	--color-muted-foreground: hsl(0 0% 63.9%);
+	--color-accent: hsl(30, 15%, 18%);
+	--color-accent-foreground: hsl(0 0% 98%);
+	--color-destructive: hsl(0 62.8% 30.6%);
+	--color-destructive-foreground: hsl(0 0% 98%);
+	--color-border: hsl(30, 15%, 18%);
+	--color-input: hsl(30, 15%, 18%);
+	--color-ring: hsl(27 87% 67%);
+	--color-chart-1: hsl(27 87% 67%);
+	--color-chart-2: hsl(173 58% 39%);
+	--color-chart-3: hsl(43 74% 66%);
+	--color-chart-4: hsl(12 76% 61%);
+	--color-chart-5: hsl(197 37% 24%);
+
+	--color-background-tone: hsl(0 0% 7%);
+	--color-translucent-object: hsla(0 0% 100% / 0.05);
+	--color-translucent-object-selected: hsla(0 0% 100% / 0.1);
+	--color-translucent-object-selected-overlayed: hsla(0 0% 100% / 0.15);
+	--color-line: hsl(30, 15%, 18%);
+	--color-offwhite: hsl(0 0% 98%);
+}

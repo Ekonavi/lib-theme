@@ -1,0 +1,44 @@
+{
+	"name": "@ekonavi/theme",
+	"version": "0.1.0",
+	"description": "Shared design tokens, themes, and Tailwind 4 integration for all Ekonavi apps",
+	"license": "UNLICENSED",
+	"private": true,
+	"type": "module",
+	"main": "./src/index.css",
+  "scripts": {
+    "release": "standard-version"
+  
+  },
+	"exports": {
+		".": "./src/index.css",
+		"./tokens": "./src/tokens/index.css",
+		"./tokens/colors": "./src/tokens/colors.css",
+		"./tokens/forest": "./src/tokens/forest.css",
+		"./tokens/earthy": "./src/tokens/earthy.css",
+		"./tokens/typography": "./src/tokens/typography.css",
+		"./tokens/spacing": "./src/tokens/spacing.css",
+		"./extras.css": "./src/tokens/extras.css",
+		"./tailwind.css": "./src/tailwind.css",
+		"./shadcn-base.css": "./src/shadcn-base.css",
+		"./utilities.css": "./src/utilities.css"
+	},
+	"files": [
+		"src"
+	],
+	"keywords": [
+		"ekonavi",
+		"design-system",
+		"tailwind",
+		"css-variables",
+		"shadcn",
+		"theme"
+	],
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/Ekonavi/ekonavi-theme.git"
+	},
+	"peerDependencies": {
+		"tailwindcss": ">=4.0.0"
+	}
+}

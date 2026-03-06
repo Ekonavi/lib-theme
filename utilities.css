@@ -1,0 +1,192 @@
+/* ============================================== */
+/* @ekonavi/theme — Shared Utilities              */
+/* Reusable utility classes across all Ekonavi apps */
+/* ============================================== */
+
+@layer utilities {
+	/* ---- Aspect ratio placeholders ---- */
+	.placeholder {
+		@apply h-0 relative pt-[100%];
+	}
+	.placeholder-md {
+		@apply !pt-[54%];
+	}
+	.placeholder-lg {
+		@apply !pt-[44%];
+	}
+	.placeholder-xl {
+		@apply !pt-[33%];
+	}
+	.placeholder-2xl {
+		@apply !pt-[30%];
+	}
+	.placeholder > img {
+		@apply absolute top-0 left-0 w-full h-full;
+	}
+
+	/* ---- Text alignment ---- */
+	.text-justify-center {
+		text-align-last: center;
+	}
+
+	/* ---- Scrollbar control ---- */
+	/* Chrome, Safari and Opera */
+	.no-scrollbar::-webkit-scrollbar {
+		display: none;
+	}
+	.no-scrollbar {
+		-ms-overflow-style: none; /* IE and Edge */
+		scrollbar-width: none; /* Firefox */
+	}
+	.thin-scrollbar::-webkit-scrollbar {
+		width: 3px;
+	}
+	.med-scrollbar::-webkit-scrollbar {
+		width: 7px;
+	}
+
+	/* ---- Border utilities ---- */
+	.leve-border-bottom-light {
+		@apply border-b-[1px] border-b-white/30;
+	}
+	.leve-border-bottom-dark {
+		@apply border-b-[1px] border-b-black/5;
+	}
+
+	/* ---- Mobile performance optimization ---- */
+	.mobile-optimized,
+	.mobile-optimized > * {
+		transition-duration: 0ms !important;
+		box-shadow: none !important;
+		opacity: 1 !important;
+		border-radius: 0 !important;
+		backdrop-filter: none !important;
+		background-image: none !important;
+	}
+
+	/* ---- Tap highlight removal (mobile) ---- */
+	.no-tap-highlight {
+		-webkit-tap-highlight-color: transparent;
+	}
+}
+
+/* ============================================== */
+/* Chip-style radio items (shared @ekonavi/forms) */
+/* ============================================== */
+
+/* RadioGroup with icons uses grid layout */
+.radio-group-with-icons {
+	@apply grid grid-cols-2 gap-2;
+}
+
+/* Base chip style for radio items with icons */
+.radio-chip {
+	@apply bg-white/50 rounded-2xl cursor-pointer border-2 border-transparent transition-all relative;
+}
+
+/* Selected chip style */
+.radio-chip-selected {
+	@apply border-2 border-foreground bg-white;
+}
+
+/* Hide the flex container wrapping to make chip fully clickable */
+.radio-chip > div.flex {
+	@apply contents;
+}
+
+/* Make label fill entire chip for full clickability */
+.radio-chip label {
+	@apply flex items-center w-full px-3 py-2 cursor-pointer min-h-[2.5rem];
+}
+
+/* Two-column layout: icon fixed width, text fills remaining space */
+.radio-chip label > div {
+	@apply flex items-center gap-2 w-full;
+}
+
+.radio-option-icon {
+	@apply flex-shrink-0 text-lg;
+}
+
+.radio-option-label {
+	@apply flex-1;
+}
+
+/* Fallback: :has() selectors for older class structure */
+[role="radiogroup"]:has(.radio-option-icon) {
+	@apply grid grid-cols-2 gap-2;
+}
+
+.radio-item-container:has(.radio-option-icon) {
+	@apply bg-white/50 rounded-2xl cursor-pointer border-2 border-transparent transition-all relative;
+}
+
+.radio-item-container:has(.radio-option-icon):has(button[data-state="checked"]) {
+	@apply border-2 border-foreground bg-white;
+}
+
+.radio-item-container:has(.radio-option-icon) button[role="radio"] {
+	@apply hidden;
+}
+
+.radio-item-container:has(.radio-option-icon) > div.flex {
+	@apply contents;
+}
+
+.radio-item-container:has(.radio-option-icon) label {
+	@apply flex items-center w-full px-3 py-2 cursor-pointer min-h-[2.5rem];
+}
+
+.radio-item-container:has(.radio-option-icon) label > div {
+	@apply flex items-center gap-2 w-full;
+}
+
+/* ============================================== */
+/* Product grid layout (marketplace/faz)           */
+/* ============================================== */
+
+.product-grid {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 1.5rem;
+	grid-template-areas:
+		"images"
+		"details"
+		"specifications"
+		"actions"
+		"project-info"
+		"tags"
+		"delivery";
+}
+
+@media (min-width: 800px) {
+	.product-grid {
+		grid-template-columns: 1fr 1fr;
+		grid-template-rows: auto auto auto auto auto auto;
+		gap: 3rem;
+		grid-template-areas:
+			"images details"
+			"images specifications"
+			"project-info actions"
+			"project-info tags"
+			". delivery";
+	}
+}
+
+.grid-images { grid-area: images; }
+.grid-details { grid-area: details; }
+.grid-specifications { grid-area: specifications; }
+.grid-actions { grid-area: actions; }
+.grid-project-info { grid-area: project-info; }
+.grid-tags { grid-area: tags; }
+.grid-delivery { grid-area: delivery; }
+.grid-other-products { grid-area: other-products; }
+
+/* ============================================== */
+/* WalletConnect modal override                    */
+/* ============================================== */
+
+.wcm-overlay {
+	z-index: var(--z-wcm, 999999) !important;
+	background-color: #3c6344 !important;
+}

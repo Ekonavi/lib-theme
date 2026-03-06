@@ -1,0 +1,36 @@
+/* ============================================== */
+/* @ekonavi/theme — Brand Color Palette           */
+/* Source: Ekonavi Style Guide (Clara Goldenstein) */
+/* ============================================== */
+
+:root {
+	/* ---- Greens ---- */
+	--eko-sage:          #A8C8B1;
+	--eko-deep-green:    #2D502F;
+	--eko-dark-teal:     #00634D;
+	--eko-mint:          #9D4F14; /* used as forest muted reference */
+	--eko-light-green:   #B8DAC1;
+	--eko-dark-green-bg: #0D3D33;
+
+	/* ---- Earths ---- */
+	--eko-amber:         #E28509;
+	--eko-coral:         #FF914D;
+	--eko-earth-brown:   #9D4F14;
+	--eko-cream:         #EFEDE7;
+	--eko-gold:          #FFDE59;
+	--eko-warm-beige:    #F0E0C8;
+
+	/* ---- Neutrals ---- */
+	--eko-white:         #FFFFFF;
+	--eko-offwhite:      #FAFAFA;
+	--eko-gray-100:      #F5F5F5;
+	--eko-gray-200:      #E5E5E5;
+	--eko-gray-500:      #737373;
+	--eko-gray-800:      #262626;
+	--eko-black:         #0A0A0A;
+
+	/* ---- Shared layout ---- */
+	--radius: 0.5rem;
+	--header-height: 68px;
+	--footer-height: 88px;
+}

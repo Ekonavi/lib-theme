@@ -1,0 +1,19 @@
+# Changelog
+
+## [1.0.0] - 2026-03-06
+
+### Added
+- Brand color palette from Ekonavi style guide (Clara Goldenstein refresh)
+- Forest theme (light + dark modes) — green-dominant
+- Earthy theme (light + dark modes) — brown/amber-dominant
+- Extra themes preserved from existing codebase: Air, Sea, Midnight (light + dark)
+- Typography tokens (Josefin Sans body, Bryndan Write display)
+- Spacing, radius, sidebar, and z-index tokens
+- Tailwind CSS 4 `@theme inline` integration
+- shadcn/ui base layer styles
+- Shared utility classes: scrollbar, radio chips, product grid, WCM overlay, mobile optimization
+- Brand palette exposed as Tailwind utilities (`bg-eko-sage`, `text-eko-amber`, etc.)
+- `@custom-variant dark` for Tailwind 4 dark mode
+- Animation keyframes: `scaleUp`, `gradient-border`
+- Full package exports for granular imports
+- Claude Code migration instructions

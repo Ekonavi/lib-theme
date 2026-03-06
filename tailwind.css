@@ -1,0 +1,101 @@
+/* ============================================== */
+/* @ekonavi/theme — Tailwind 4 Integration        */
+/* Maps CSS custom properties → Tailwind utilities */
+/* Uses @theme inline (Tailwind v4 CSS-first API) */
+/* ============================================== */
+
+@theme inline {
+	/* ---- Core semantic colors ---- */
+	--color-background: var(--color-background);
+	--color-foreground: var(--color-foreground);
+	--color-card: var(--color-card);
+	--color-card-foreground: var(--color-card-foreground);
+	--color-popover: var(--color-popover);
+	--color-popover-foreground: var(--color-popover-foreground);
+	--color-primary: var(--color-primary);
+	--color-primary-foreground: var(--color-primary-foreground);
+	--color-secondary: var(--color-secondary);
+	--color-secondary-foreground: var(--color-secondary-foreground);
+	--color-muted: var(--color-muted);
+	--color-muted-foreground: var(--color-muted-foreground);
+	--color-accent: var(--color-accent);
+	--color-accent-foreground: var(--color-accent-foreground);
+	--color-destructive: var(--color-destructive);
+	--color-destructive-foreground: var(--color-destructive-foreground);
+	--color-border: var(--color-border);
+	--color-input: var(--color-input);
+	--color-ring: var(--color-ring);
+
+	/* ---- Chart colors ---- */
+	--color-chart-1: var(--color-chart-1);
+	--color-chart-2: var(--color-chart-2);
+	--color-chart-3: var(--color-chart-3);
+	--color-chart-4: var(--color-chart-4);
+	--color-chart-5: var(--color-chart-5);
+
+	/* ---- Custom Ekonavi tokens ---- */
+	--color-background-tone: var(--color-background-tone);
+	--color-line: var(--color-line);
+	--color-offwhite: var(--color-offwhite);
+	--color-translucent-object: var(--color-translucent-object);
+	--color-translucent-object-selected: var(--color-translucent-object-selected);
+	--color-translucent-object-selected-overlayed: var(--color-translucent-object-selected-overlayed);
+
+	/* ---- Brand palette as utilities ---- */
+	/* Usage: bg-eko-sage, text-eko-deep-green, border-eko-amber, etc. */
+	--color-eko-sage: var(--eko-sage);
+	--color-eko-deep-green: var(--eko-deep-green);
+	--color-eko-dark-teal: var(--eko-dark-teal);
+	--color-eko-light-green: var(--eko-light-green);
+	--color-eko-dark-green-bg: var(--eko-dark-green-bg);
+	--color-eko-amber: var(--eko-amber);
+	--color-eko-coral: var(--eko-coral);
+	--color-eko-earth-brown: var(--eko-earth-brown);
+	--color-eko-cream: var(--eko-cream);
+	--color-eko-gold: var(--eko-gold);
+	--color-eko-warm-beige: var(--eko-warm-beige);
+
+	/* ---- Sidebar (shadcn sidebar compat) ---- */
+	--color-sidebar: var(--sidebar);
+	--color-sidebar-foreground: var(--sidebar-foreground);
+	--color-sidebar-primary: var(--sidebar-primary);
+	--color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+	--color-sidebar-accent: var(--sidebar-accent);
+	--color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+	--color-sidebar-border: var(--sidebar-border);
+	--color-sidebar-ring: var(--sidebar-ring);
+
+	/* ---- Radius ---- */
+	--radius-sm: var(--radius-sm);
+	--radius-md: var(--radius-md);
+	--radius-lg: var(--radius-lg);
+	--radius-xl: var(--radius-xl);
+
+	/* ---- Typography ---- */
+	--font-body: var(--font-body);
+	--font-display: var(--font-display);
+	--font-mono: var(--font-mono);
+
+	/* ---- Animations ---- */
+	--animate-scale-up: scaleUp 0.3s ease-out forwards;
+	--animate-gradient-border: gradient-border 3s linear infinite;
+
+	@keyframes scaleUp {
+		0% {
+			transform: scale(0.7);
+			opacity: 0;
+		}
+		100% {
+			transform: scale(1);
+			opacity: 1;
+		}
+	}
+
+	@keyframes gradient-border {
+		0% { background-position: 0% 50%; }
+		100% { background-position: 200% 50%; }
+	}
+}
+
+/* Dark mode variant for Tailwind 4 */
+@custom-variant dark (&:where(.dark, .dark *));

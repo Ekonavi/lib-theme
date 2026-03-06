@@ -1,0 +1,35 @@
+/* ============================================== */
+/* @ekonavi/theme — shadcn Base Layer             */
+/* Global base styles for shadcn/ui compatibility  */
+/* ============================================== */
+
+@layer base {
+	* {
+		@apply border-border outline-ring/50;
+	}
+
+	body {
+		@apply bg-background text-foreground;
+		font-family: var(--font-body);
+	}
+
+	/* ---- Heading defaults ---- */
+	h1 {
+		@apply text-xl font-bold uppercase;
+		font-family: var(--font-display);
+	}
+
+	h2 {
+		@apply text-lg font-bold uppercase;
+		font-family: var(--font-display);
+	}
+
+	h3 {
+		@apply text-sm text-muted-foreground mb-0;
+	}
+
+	/* ---- Link defaults ---- */
+	a {
+		@apply cursor-pointer;
+	}
+}

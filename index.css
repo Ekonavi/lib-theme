@@ -1,0 +1,31 @@
+/* ============================================== */
+/* @ekonavi/theme                                  */
+/* Shared design system for all Ekonavi apps       */
+/*                                                 */
+/* Usage in consuming app's globals.css:           */
+/*                                                 */
+/*   @import "tailwindcss";                        */
+/*   @import "tw-animate-css";                     */
+/*   @import "@ekonavi/theme";                     */
+/*                                                 */
+/* Then apply a theme class to <html>:             */
+/*   <html class="forest-light">                   */
+/*   <html class="forest-dark">                    */
+/*   <html class="earthy-light">                   */
+/*   <html class="earthy-dark">                    */
+/*                                                 */
+/* For extra themes (air, sea, midnight):          */
+/*   @import "@ekonavi/theme/extras.css";          */
+/* ============================================== */
+
+/* 1. Design tokens (CSS custom properties) */
+@import "./tokens/index.css";
+
+/* 2. Tailwind 4 theme integration (@theme inline) */
+@import "./tailwind.css";
+
+/* 3. shadcn/ui base layer */
+@import "./shadcn-base.css";
+
+/* 4. Shared utility classes */
+@import "./utilities.css";
