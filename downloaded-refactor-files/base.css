@@ -1,0 +1,41 @@
+/* ============================================== */
+/* @ekonavi/theme — Base Styles (Pure CSS)        */
+/* No Tailwind dependency. Works everywhere.       */
+/* ============================================== */
+
+* {
+	border-color: var(--color-border);
+}
+
+body {
+	background-color: var(--color-background);
+	color: var(--color-foreground);
+	font-family: var(--font-body);
+}
+
+h1 {
+	font-size: 1.25rem;
+	line-height: 1.75rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	font-family: var(--font-display);
+}
+
+h2 {
+	font-size: 1.125rem;
+	line-height: 1.75rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	font-family: var(--font-display);
+}
+
+h3 {
+	font-size: 0.875rem;
+	line-height: 1.25rem;
+	color: var(--color-muted-foreground);
+	margin-bottom: 0;
+}
+
+a {
+	cursor: pointer;
+}

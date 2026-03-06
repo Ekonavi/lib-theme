@@ -1,0 +1,36 @@
+/* ============================================== */
+/* @ekonavi/theme                                  */
+/* Shared design system for all Ekonavi apps       */
+/*                                                 */
+/* This is PURE CSS. No Tailwind dependency.       */
+/* CSS custom properties cascade to all elements.  */
+/*                                                 */
+/* Usage — just import it:                         */
+/*   @import "@ekonavi/theme";                     */
+/*                                                 */
+/* Then apply a theme class to <html>:             */
+/*   <html class="forest-light">                   */
+/*   <html class="forest-dark">                    */
+/*   <html class="earthy-light">                   */
+/*   <html class="earthy-dark">                    */
+/*                                                 */
+/* ---- Optional add-ons (require Tailwind) ----   */
+/*                                                 */
+/* Tailwind 4 @theme block (maps vars to utils):   */
+/*   @import "@ekonavi/theme/tw4";                 */
+/*                                                 */
+/* shadcn @layer base (any Tailwind version):      */
+/*   @import "@ekonavi/theme/shadcn-base.css";     */
+/*                                                 */
+/* Shared @apply utilities (any Tailwind version): */
+/*   @import "@ekonavi/theme/utilities.css";       */
+/*                                                 */
+/* Extra themes (air, sea, midnight):              */
+/*   @import "@ekonavi/theme/extras.css";          */
+/* ============================================== */
+
+/* 1. Design tokens — pure CSS custom properties */
+@import "./tokens/index.css";
+
+/* 2. Base element styles — pure CSS, no framework */
+@import "./base.css";

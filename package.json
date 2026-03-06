@@ -37,9 +37,14 @@
 		"release:minor": "standard-version --release-as minor",
 		"release:major": "standard-version --release-as major"
 	},
-	"peerDependencies": {
-		"tailwindcss": ">=4.0.0"
-	},
+"peerDependencies": {
+  "tailwindcss": ">=3.0.0"
+},
+"peerDependenciesMeta": {
+  "tailwindcss": {
+    "optional": true
+  }
+},
 	"devDependencies": {
 		"standard-version": "^9.5.0"
 	},

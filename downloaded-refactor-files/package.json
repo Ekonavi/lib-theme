@@ -1,0 +1,37 @@
+{
+	"name": "@ekonavi/theme",
+	"version": "1.1.0",
+	"description": "Pure CSS design tokens and themes for all Ekonavi apps. No framework dependency.",
+	"license": "UNLICENSED",
+	"private": true,
+	"type": "module",
+	"main": "./src/index.css",
+	"exports": {
+		".": "./src/index.css",
+		"./tokens": "./src/tokens/index.css",
+		"./tokens/colors": "./src/tokens/colors.css",
+		"./tokens/forest": "./src/tokens/forest.css",
+		"./tokens/earthy": "./src/tokens/earthy.css",
+		"./tokens/typography": "./src/tokens/typography.css",
+		"./tokens/spacing": "./src/tokens/spacing.css",
+		"./base": "./src/base.css",
+		"./extras.css": "./src/tokens/extras.css",
+		"./tw4": "./src/tailwind.css",
+		"./shadcn-base.css": "./src/shadcn-base.css",
+		"./utilities.css": "./src/utilities.css"
+	},
+	"files": [
+		"src"
+	],
+	"keywords": [
+		"ekonavi",
+		"design-system",
+		"css-variables",
+		"design-tokens",
+		"theme"
+	],
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/Ekonavi/lib-theme.git"
+	}
+}
