@@ -1,15 +1,14 @@
 {
 	"name": "@ekonavi/theme",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "Shared design tokens, themes, and Tailwind 4 integration for all Ekonavi apps",
 	"license": "UNLICENSED",
 	"private": true,
 	"type": "module",
 	"main": "./src/index.css",
-  "scripts": {
-    "release": "standard-version"
-  
-  },
+	"scripts": {
+		"release": "standard-version"
+	},
 	"exports": {
 		".": "./src/index.css",
 		"./tokens": "./src/tokens/index.css",
