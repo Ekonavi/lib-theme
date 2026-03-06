@@ -1,6 +1,6 @@
 {
 	"name": "@ekonavi/theme",
-	"version": "0.1.1",
+	"version": "0.1.2",
 	"description": "Shared design tokens, themes, and Tailwind 4 integration for all Ekonavi apps",
 	"type": "module",
 	"main": "./src/index.css",
